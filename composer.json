@@ -1,0 +1,30 @@
+{
+    "name": "cryonighter/validation-override-bundle",
+    "description": "Symfony bundle for dynamic validation constraint modification via provider pattern",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "symfony/framework-bundle": "^8.0",
+        "symfony/validator": "^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "symfony/phpunit-bridge": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cryonighter\\ValidationOverrideBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Cryonighter\\ValidationOverrideBundle\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": false
+        }
+    }
+}
