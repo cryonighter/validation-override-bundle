@@ -88,36 +88,15 @@ class DynamicValidatorDecorator implements ValidatorInterface
 
         $this->injected = true;
 
-        // Проходим сквозь TraceableValidator → RecursiveValidator
-        $target = $this->inner;
+        $originalFactory = SymfonyInternalsAccessor::extractMetadataFactory($this->inner);
 
-        do {
-            $ref = new ReflectionClass($target);
-            $found = false;
-
-            foreach (['validator', 'decorated', 'inner'] as $propName) {
-                if ($ref->hasProperty($propName)) {
-                    $next = $ref->getProperty($propName)->getValue($target);
-
-                    if ($next instanceof ValidatorInterface) {
-                        $target = $next;
-                        $found = true;
-                        break;
-                    }
-                }
-            }
-        } while ($found);
-
-        // $target — RecursiveValidator, ищем свойство с MetadataFactory
-        $ref = new ReflectionClass($target);
-        foreach ($ref->getProperties() as $prop) {
-            $value = $prop->getValue($target);
-
-            if ($value instanceof MetadataFactoryInterface) {
-                $prop->setValue($target, new DynamicMetadataFactory($value, $this->providers));
-                return;
-            }
-        }
+        SymfonyInternalsAccessor::replaceMetadataFactory(
+            $this->inner,
+            new DynamicMetadataFactory(
+                $originalFactory,
+                $this->providers,
+            ),
+        );
     }
 
     /**
