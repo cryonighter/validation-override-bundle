@@ -2,7 +2,6 @@
 
 namespace Cryonighter\ValidationOverrideBundle\Validator;
 
-use ReflectionClass;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 use Symfony\Component\Validator\Mapping\Factory\MetadataFactoryInterface;

@@ -73,7 +73,7 @@ class DynamicValidatorDecoratorTest extends TestCase
         $violations = $decorator->validate($dto);
 
         $violatedConstraints = array_map(
-            fn(ConstraintViolationListInterface $violation): string => get_class($violation->getConstraint()),
+            fn(object $violation): string => get_class($violation->getConstraint()),
             iterator_to_array($violations),
         );
 
@@ -92,7 +92,7 @@ class DynamicValidatorDecoratorTest extends TestCase
         $violations = $decorator->validate($dto);
 
         $violatedConstraints = array_map(
-            fn(ConstraintViolationListInterface $violation): string => get_class($violation->getConstraint()),
+            fn(object $violation): string => get_class($violation->getConstraint()),
             iterator_to_array($violations),
         );
 

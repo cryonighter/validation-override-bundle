@@ -25,20 +25,24 @@ class RemoveConstraintProvider implements DynamicRulesProviderInterface
             $ref = new ReflectionClass(GenericMetadata::class);
 
             $constraintsProp = $ref->getProperty('constraints');
-            $filtered = array_values(array_filter(
-                $constraintsProp->getValue($memberMetadata),
-                fn($c) => !($c instanceof Assert\NotBlank),
-            ));
+            $filtered = array_values(
+                array_filter(
+                    $constraintsProp->getValue($memberMetadata),
+                    fn($c) => !($c instanceof Assert\NotBlank),
+                ),
+            );
             $constraintsProp->setValue($memberMetadata, $filtered);
 
             // constraintsByGroup тоже нужно синхронизировать
             $byGroupProp = $ref->getProperty('constraintsByGroup');
             $byGroup = $byGroupProp->getValue($memberMetadata);
             foreach ($byGroup as $group => $groupConstraints) {
-                $byGroup[$group] = array_values(array_filter(
-                    $groupConstraints,
-                    fn($c) => !($c instanceof Assert\NotBlank),
-                ));
+                $byGroup[$group] = array_values(
+                    array_filter(
+                        $groupConstraints,
+                        fn($c) => !($c instanceof Assert\NotBlank),
+                    ),
+                );
             }
             $byGroupProp->setValue($memberMetadata, $byGroup);
         }
