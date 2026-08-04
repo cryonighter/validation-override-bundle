@@ -1,8 +1,17 @@
 {
     "name": "cryonighter/validation-override-bundle",
     "description": "Symfony bundle for dynamic validation constraint modification via provider pattern",
+    "homepage": "https://github.com/cryonighter/validation-override-bundle",
     "type": "symfony-bundle",
     "license": "MIT",
+    "keywords": ["validation", "validator", "override", "assert", "rules", "symfony", "bundle"],
+    "version": "0.1.0",
+    "authors": [
+        {
+            "name": "Andrey Reshetchenko",
+            "email": "cryonighter@yandex.ru"
+        }
+    ],
     "require": {
         "php": ">=8.2",
         "symfony/framework-bundle": "^8.0",
