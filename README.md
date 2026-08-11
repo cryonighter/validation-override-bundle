@@ -1,5 +1,9 @@
 # Validation Override Bundle
 
+[![Latest Version on Packagist][ico-version]][link-packagist]
+[![Software License][ico-license]](LICENSE)
+[![Total Downloads][ico-downloads]][link-downloads]
+
 A Symfony bundle that allows dynamic modification of validation constraints at runtime via a provider pattern,
 without touching the validated class itself.
 
@@ -197,7 +201,7 @@ Providers that operate on different properties do not interfere with each other.
 
 | Bundle version | PHP    | Symfony |
 |----------------|--------|---------|
-| 1.x            | ^8.2   | ^8.0    |
+| 0.x            | ^8.2   | ^8.0    |
 
 
 ## Testing
@@ -237,4 +241,10 @@ The MIT License (MIT). Please see [License File](LICENSE) for more information.
 [PSR-2]: http://www.php-fig.org/psr/psr-2/
 [PSR-4]: http://www.php-fig.org/psr/psr-4/
 
+[ico-version]: https://img.shields.io/packagist/v/cryonighter/validation-override-bundle.svg?style=flat-square
+[ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square
+[ico-downloads]: https://img.shields.io/packagist/dt/cryonighter/validation-override-bundle.svg?style=flat-square
+
 [link-author]: https://github.com/cryonighter
+[link-packagist]: https://packagist.org/packages/cryonighter/validation-override-bundle
+[link-downloads]: https://packagist.org/packages/cryonighter/validation-override-bundle

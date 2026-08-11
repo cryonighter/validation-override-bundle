@@ -14,3 +14,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Auto-tagging of all `DynamicRulesProviderInterface` implementations via `_instanceof`
 - Deep cloning of `ClassMetadata` via `mergeConstraints()` to prevent cache mutation
 - GitHub Actions CI matrix across PHP 8.2/8.3/8.4 and Symfony 8.0/8.1/8.2
+
+[0.1.0]: https://github.com/cryonighter/validation-override-bundle/tree/v0.1.0
